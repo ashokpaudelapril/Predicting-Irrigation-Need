@@ -23,6 +23,11 @@ if [[ ! -d "$DATA_DIR" ]]; then
   exit 1
 fi
 
+# Fast mode defaults for terminal runs (override when needed)
+export NB_FAST_MODE="${NB_FAST_MODE:-1}"
+export NB_FAST_TRAIN_ROWS="${NB_FAST_TRAIN_ROWS:-30000}"
+echo "NB_FAST_MODE=$NB_FAST_MODE NB_FAST_TRAIN_ROWS=$NB_FAST_TRAIN_ROWS"
+
 cd "$DATA_DIR"
 "$VENV_PY" -m jupyter nbconvert \
   --to notebook \
