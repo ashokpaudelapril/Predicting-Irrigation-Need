@@ -1,6 +1,6 @@
 # Predicting Irrigation Need (Kaggle Playground S6E4)
 
-Multiclass classification project for predicting `Irrigation_Need` (`Low`, `Medium`, `High`) using tabular agricultural and weather data.
+This is my Kaggle multiclass classification project for predicting `Irrigation_Need` (`Low`, `Medium`, `High`) from tabular agricultural and weather features.
 
 ## Competition Snapshot
 - **Platform:** Kaggle
@@ -8,21 +8,26 @@ Multiclass classification project for predicting `Irrigation_Need` (`Low`, `Medi
 - **Metric:** Balanced Accuracy
 - **Deadline:** April 30, 2026, 11:59 PM UTC
 
-## Project Goal
-Build a reliable and reproducible machine learning pipeline that predicts irrigation demand class from soil, weather, crop, and irrigation context features.
+## What I Built
+I built a baseline pipeline that:
+- loads and validates the competition files,
+- preprocesses mixed numeric and categorical features,
+- trains a multiclass model with stratified cross-validation,
+- reports balanced accuracy on validation,
+- generates a Kaggle-ready submission file.
 
 ## Dataset
-This repository currently includes:
-- `train.csv` - training data with target (`Irrigation_Need`)
-- `test.csv` - test data without target
-- `sample_submission.csv` - required submission template
+I am using the standard competition files in the `Data/` folder:
+- `train.csv` - includes the target `Irrigation_Need`
+- `test.csv` - no target column
+- `sample_submission.csv` - submission template
 
-### Shape
-- `train.csv`: 630,000 rows (plus header)
-- `test.csv`: 270,000 rows (plus header)
+### Data Size
+- `train.csv`: 630,000 rows + header
+- `test.csv`: 270,000 rows + header
 
 ### Target
-- `Irrigation_Need` in `train.csv`
+- Column: `Irrigation_Need`
 - Classes: `Low`, `Medium`, `High`
 
 ## Feature Groups
@@ -32,25 +37,25 @@ This repository currently includes:
 - **Irrigation context:** `Irrigation_Type`, `Water_Source`, `Mulching_Used`, `Previous_Irrigation_mm`
 - **Location/scale:** `Region`, `Field_Area_hectare`
 
-## Recommended Workflow
-1. **EDA**
-   - Check class distribution for `Irrigation_Need`
-   - Inspect missing values/outliers
-   - Review categorical levels and numeric ranges
-2. **Preprocessing**
-   - Separate numeric and categorical columns
-   - Use robust encoding for categories
-   - Apply consistent transformations between train/test
-3. **Modeling**
-   - Start with a baseline model
-   - Use stratified cross-validation
-   - Optimize for balanced accuracy
-4. **Submission**
-   - Predict class labels for `test.csv`
-   - Create submission file with exact required columns
+## Project Files
+- `irrigation_solution_baseline.ipynb` - editable source notebook
+- `irrigation_solution_baseline.executed.ipynb` - executed notebook artifact
+- `run_pipeline.sh` - script to execute notebook end-to-end
+- `Data/submission_baseline.csv` - generated baseline submission file
+
+## How I Run It
+1. Create and activate a virtual environment.
+2. Install dependencies from `requirements.txt`.
+3. Execute:
+
+```bash
+./run_pipeline.sh
+```
+
+By default, the pipeline runs in fast mode for quicker iteration.
 
 ## Submission Format
-Your file must contain:
+For Kaggle, my output file must be exactly like this:
 
 ```csv
 id,Irrigation_Need
@@ -59,19 +64,10 @@ id,Irrigation_Need
 630002,Low
 ```
 
-Use only class labels: `Low`, `Medium`, `High`.
+Allowed labels are only: `Low`, `Medium`, `High`.
 
-## Reproducibility Checklist
-- Fix random seeds where possible
-- Track model version and CV score
-- Save preprocessing and model artifacts
-- Keep generated submission files versioned by timestamp
+## Reproducibility Notes
+To keep results reproducible, I use fixed seeds where possible and keep the same preprocessing flow between train and test.
 
-## Next Steps
-- Add notebooks/scripts for:
-  - EDA
-  - Baseline training
-  - Hyperparameter tuning
-  - Submission generation
-
-If you want, I can generate a full starter structure next (`notebooks/`, `src/`, `models/`, `submissions/`) with a baseline training script optimized for balanced accuracy.
+## Current Status
+My baseline submission is available at `Data/submission_baseline.csv` and is formatted for direct Kaggle upload.
